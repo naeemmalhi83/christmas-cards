@@ -1,1 +1,107 @@
-index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Name Cards</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f1;
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  color: #b51225;
+}
+
+input {
+  padding: 13px;
+  width: 85%;
+  max-width: 350px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  font-size: 17px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 420px;
+  margin: 25px auto;
+}
+
+.card {
+  padding: 35px 15px;
+  border-radius: 18px;
+  color: white;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 4px 12px #999;
+}
+
+.red { background: linear-gradient(135deg,#a50020,#e64b35); }
+.green { background: linear-gradient(135deg,#064d35,#15965d); }
+.blue { background: linear-gradient(135deg,#123c73,#3888bb); }
+
+.card h2 {
+  font-size: 30px;
+}
+
+.card p {
+  font-size: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎄 Christmas Cards 🎄</h1>
+<p>Write Your Name To Create Your Card</p>
+
+<input type="text" id="name"
+placeholder="Enter Your Name"
+oninput="changeName()">
+
+<div class="cards">
+
+<div class="card red">
+<h2>Merry Christmas 🎅</h2>
+<p>Dear <span class="person">Your Name</span></p>
+<p>Wishing You Happiness!</p>
+</div>
+
+<div class="card green">
+<h2>🎄 Happy Holidays 🎄</h2>
+<p>Special Wishes For <span class="person">Your Name</span></p>
+<p>Lots of Love ❤️</p>
+</div>
+
+<div class="card blue">
+<h2>✨ Season Greetings ✨</h2>
+<p>From <span class="person">Your Name</span></p>
+<p>Have a Wonderful Christmas!</p>
+</div>
+
+</div>
+
+<script>
+function changeName() {
+  let name = document.getElementById("name").value;
+  if(name.trim() === "") name = "Your Name";
+
+  document.querySelectorAll(".person").forEach(function(item) {
+    item.textContent = name;
+  });
+}
+</script>
+
+</body>
+</html>
